@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Territorial.io Clone - Multiplayer Strategy Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="menu" class="screen">
+        <div class="menu-container">
+            <h1 class="game-title">
+                <span class="title-text">TERRITORIAL</span>
+                <span class="title-io">.IO</span>
+            </h1>
+            <p class="subtitle">Conquer the World</p>
+            
+            <div class="menu-form">
+                <input type="text" id="playerName" placeholder="Enter your name" maxlength="20" autocomplete="off">
+                <button id="playButton" class="btn-play">
+                    <span>PLAY</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+            
+            <div class="server-status">
+                <span class="status-dot"></span>
+                <span id="serverStatus">Connecting...</span>
+            </div>
+            
+            <div class="how-to-play">
+                <h3>How to Play</h3>
+                <ul>
+                    <li>🎯 Click on the map to set your expansion target</li>
+                    <li>⚔️ Your territory will automatically expand towards the target</li>
+                    <li>🏰 Capture neutral land and enemy territories</li>
+                    <li>👑 Become the largest empire to win!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game" class="screen hidden">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- HUD - Top Left: Player Info -->
+        <div id="playerInfo" class="hud-panel">
+            <div class="player-color" id="myColor"></div>
+            <div class="player-details">
+                <span id="myName">Player</span>
+                <div class="player-stats">
+                    <span>🏴 <span id="myTerritory">0</span></span>
+                    <span>⚔️ <span id="myTroops">0</span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HUD - Top Right: Leaderboard -->
+        <div id="leaderboard" class="hud-panel">
+            <h3>🏆 Leaderboard</h3>
+            <div id="leaderboardList"></div>
+        </div>
+        
+        <!-- HUD - Bottom Left: Mini Map -->
+        <div id="miniMapContainer" class="hud-panel">
+            <canvas id="miniMap"></canvas>
+        </div>
+        
+        <!-- HUD - Bottom Right: Chat -->
+        <div id="chatContainer" class="hud-panel">
+            <div id="chatMessages"></div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Press Enter to chat..." maxlength="200">
+            </div>
+        </div>
+        
+        <!-- Controls Info -->
+        <div id="controls" class="hud-panel">
+            <span>🖱️ Click to expand | WASD/Arrows to pan | Scroll to zoom</span>
+        </div>
+        
+        <!-- Zoom Controls -->
+        <div id="zoomControls" class="hud-panel">
+            <button id="zoomIn" class="zoom-btn">+</button>
+            <button id="zoomOut" class="zoom-btn">−</button>
+            <button id="centerView" class="zoom-btn">⌖</button>
+        </div>
+    </div>
+
+    <!-- Eliminated Modal -->
+    <div id="eliminatedModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>💀 ELIMINATED!</h2>
+            <p>Your empire has fallen...</p>
+            <button id="respawnButton" class="btn-play">
+                <span>RESPAWN</span>
+            </button>
+            <button id="backToMenuButton" class="btn-secondary">
+                <span>MAIN MENU</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Connecting to server...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
